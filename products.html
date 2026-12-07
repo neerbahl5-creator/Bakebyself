@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | BakebySelf</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">BakebySelf</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Our Bakery Collection</h1>
+        <p>Discover something delicious for every occasion.</p>
+    </section>
+
+    <section class="categories">
+
+        <h2>Explore Our Products</h2>
+
+        <div class="category-list">
+
+            <div class="category">
+                <h3>Celebration Cakes</h3>
+                <p>Beautiful cakes for birthdays and special occasions.</p>
+                <p>Price: To be confirmed</p>
+                <button onclick="addToCart('Celebration Cakes')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="category">
+                <h3>Fresh Pastries</h3>
+                <p>Delightful pastries for your sweet cravings.</p>
+                <p>Price: To be confirmed</p>
+                <button onclick="addToCart('Fresh Pastries')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="category">
+                <h3>Cookies</h3>
+                <p>Delicious cookies for every little moment.</p>
+                <p>Price: To be confirmed</p>
+                <button onclick="addToCart('Cookies')">
+                    Add to Cart
+                </button>
+            </div>
+
+            <div class="category">
+                <h3>Other Bakery Treats</h3>
+                <p>Explore more delicious bakery favourites.</p>
+                <p>Price: To be confirmed</p>
+                <button onclick="addToCart('Other Bakery Treats')">
+                    Add to Cart
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="order">
+        <h2>Want to Place an Order?</h2>
+        <p>Contact us directly through WhatsApp.</p>
+
+        <a class="main-button" href="https://wa.me/919354420120">
+            Order on WhatsApp
+        </a>
+    </section>
+
+    <footer>
+        <p>BakebySelf | Freshly Baked Happiness</p>
+        <p>Delhi, India | Phone: 9354420120</p>
+    </footer>
+
+    <script>
+        function addToCart(product) {
+            let cart = localStorage.getItem("bakeselfCart");
+
+            if (cart == null) {
+                cart = "";
+            }
+
+            if (cart != "") {
+                cart = cart + ",";
+            }
+
+            cart = cart + product;
+            localStorage.setItem("bakeselfCart", cart);
+
+            alert(product + " added to your cart!");
+        }
+    </script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | BakebySelf</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">BakebySelf</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Your Shopping Cart</h1>
+        <p>Your favourite bakery treats are waiting for you.</p>
+    </section>
+
+    <section class="welcome">
+        <h2>Selected Products</h2>
+
+        <div id="cartItems">
+            Your cart is currently empty.
+        </div>
+
+        <h3 id="cartTotal">Total: Price to be confirmed</h3>
+
+        <a class="main-button" href="products.html">
+            Continue Shopping
+        </a>
+
+        <p></p>
+
+        <a class="main-button" href="checkout.html">
+            Proceed to Checkout
+        </a>
+    </section>
+
+    <footer>
+        <p>BakebySelf | Freshly Baked Happiness</p>
+        <p>Delhi, India | Phone: 9354420120</p>
+    </footer>
+
+    <script>
+        function displayCart() {
+            let cart = localStorage.getItem("bakeselfCart");
+            let cartItems = document.getElementById("cartItems");
+
+            if (cart == null || cart == "") {
+                cartItems.innerHTML = "Your cart is currently empty.";
+                return;
+            }
+
+            let products = cart.split(",");
+            let message = "";
+
+            for (let i = 0; i < products.length; i++) {
+                message = message + "<p>" + products[i] + "</p>";
+            }
+
+            cartItems.innerHTML = message;
+        }
+
+        displayCart();
+    </script>
+<script src="script.js"></script>
+</body>
+</html>
